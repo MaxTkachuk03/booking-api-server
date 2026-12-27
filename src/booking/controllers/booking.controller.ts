@@ -16,27 +16,30 @@ export class BookingController {
   constructor(private readonly bookingService: BookingService) {}
 
   @Post()
-  create(@Body() createBookingDto: CreateBookingDto) {
-    return this.bookingService.create(createBookingDto);
+  createBooking(@Body() createBookingDto: CreateBookingDto) {
+    return this.bookingService.createBooking(createBookingDto);
   }
 
   @Get()
-  findAll() {
-    return this.bookingService.findAll();
+  findAllBookings() {
+    return this.bookingService.findAllBookings();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.bookingService.findOne(+id);
+  findOneBooking(@Param('id') id: string) {
+    return this.bookingService.findOneBooking(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateBookingDto: UpdateBookingDto) {
-    return this.bookingService.update(+id, updateBookingDto);
+  updateBooking(
+    @Param('id') id: string,
+    @Body() updateBookingDto: UpdateBookingDto,
+  ) {
+    return this.bookingService.updateBooking(id, updateBookingDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.bookingService.remove(+id);
+  removeBooking(@Param('id') id: string) {
+    return this.bookingService.removeBooking(id);
   }
 }
